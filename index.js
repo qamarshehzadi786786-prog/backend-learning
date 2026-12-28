@@ -1,9 +1,12 @@
 let express = require("express");
+require("dotenv").config();
+
 
 let app = express();
-app.use(express.json);
-let myToken="123"
-let myPass="123"
+console.log(process.env.myToken)
+app.use(express.json());;
+// let myToken="123"
+// let myPass="123"
 
 let checkToken=(req,res,next)=>{
   if (req.query.token=="" || req.query.token==undefined) {
@@ -53,7 +56,7 @@ app.get("/", (req, res) => {
   res.send({ status: 1, msg: "Home page API" });
 });
 
-app.get("/News", (req, res) => {
+app.get('/News',checkToken, (req, res) => {
   res.send({ status: 1, msg: "News page API" });
 });
 
@@ -81,5 +84,7 @@ app.get("/Login", (req, res) => {
     //     }
 //)
 });
-app.listen("8000");
- 
+// app.listen(8000, () => {
+//   console.log("Server is running on port 8000");
+// });
+ app.listen(process.env.PORT || 5000)
